@@ -1,0 +1,38 @@
+[
+  [
+    "Bootstrap and ordered concurrent events",
+    "const a = init('101', 'grant');\nconst b = send('page_viewed');\nconst c = send('contents_viewed');\nassertThat(loads.length).isEqualTo(1);\nassertThat(calls.length).isEqualTo(0);\nassertThat(bootstrapCommands).isEqualTo([['consent',false]]);\nloads[0].success();\nloads[0].failure();\nassertThat(calls[0][0]).isEqualTo('consent');\nassertThat(calls[0][1]).isTrue();\nassertThat(calls[1][0]).isEqualTo('init');\nassertThat(calls[1][1].pixelId).isEqualTo('101');\nassertThat(calls[2][2]).isEqualTo('page_viewed');\nassertThat(calls[3][2]).isEqualTo('contents_viewed');\nassertThat(a).isEqualTo([true]);\nassertThat(b).isEqualTo([true]);\nassertThat(c).isEqualTo([true]);"
+  ],
+  [
+    "Every supported browser event and Casa Living presets",
+    "start();\nconst names = ['page_viewed','contents_viewed','items_added','checkout_started','order_created','lead_created','appointment_scheduled','registration_completed','subscription_created','trial_started','custom','product_list_viewed','hotel_search_completed'];\nnames.forEach(name => assertThat(send(name, {customName: 'quote_requested'})).isEqualTo([true]));\nassertThat(calls[12][4].custom_event_name).isEqualTo('quote_requested');\nassertThat(calls[13][4].custom_event_name).isEqualTo('product_list_viewed');\nassertThat(calls[14][4].custom_event_name).isEqualTo('hotel_search_completed');\nassertThat(calls[13][2]).isEqualTo('custom');\nassertThat(calls[13][3].type).isEqualTo('custom');"
+  ],
+  [
+    "Amount and item schema with event ID",
+    "start();\nconst result = send('order_created', {value: 129.99, currency: 'USD', eventId: 'demo-1', items: [{item_id: 'sku', item_name: 'Vase', item_category: 'Home', quantity: 2, price: 0}]});\nassertThat(result).isEqualTo([true]);\nassertThat(calls[2][3]).isEqualTo({type:'contents', currency:'USD', amount:12999, contents:[{id:'sku',name:'Vase',content_type:'Home',quantity:2,amount:0}]});\nassertThat(calls[2][4].event_id).isEqualTo('demo-1');\nsend('order_created',{value:0,currency:'JPY'});\nassertThat(calls[3][3].amount).isEqualTo(0);\nsend('order_created',{value:'1.234',currency:'KWD'});\nassertThat(calls[4][3].amount).isEqualTo(1234);"
+  ],
+  [
+    "Validation rejects invalid input without executing commands",
+    "assertThat(execute({action:'initialize',consent:'grant',matchingDisabled:true})).isEqualTo([false]);\nassertThat(execute({action:'initialize',pixelId:'101',consent:'grant'})).isEqualTo([false]);\nassertThat(loads.length).isEqualTo(0);\nstart();\nassertThat(send('app_opened')).isEqualTo([false]);\nassertThat(send('custom',{customName:'bad name'})).isEqualTo([false]);\nassertThat(send('custom',{customName:'page_viewed'})).isEqualTo([false]);\nassertThat(send('order_created',{value:1})).isEqualTo([false]);\nassertThat(send('order_created',{value:1,currency:'BTC'})).isEqualTo([false]);\nassertThat(send('order_created',{value:1.2,currency:'JPY'})).isEqualTo([false]);\nassertThat(send('order_created',{items:[{item_id:'x',item_name:'X',item_category:'X',quantity:1.5}]})).isEqualTo([false]);\nassertThat(calls.length).isEqualTo(2);"
+  ],
+  [
+    "Deny, grant and revoke",
+    "assertThat(send('page_viewed')).isEqualTo([false]);\nassertThat(init('101','deny')).isEqualTo([true]);\nassertThat(loads.length).isEqualTo(0);\nassertThat(send('page_viewed')).isEqualTo([false]);\nconst grant = consent('grant');\nloads[0].success();\nassertThat(grant).isEqualTo([true]);\nassertThat(consent('deny')).isEqualTo([true]);\nassertThat(calls[2][0]).isEqualTo('consent');\nassertThat(calls[2][1]).isFalse();\nassertThat(send('page_viewed')).isEqualTo([false]);\nassertThat(consent('grant')).isEqualTo([true]);\nassertThat(send('page_viewed')).isEqualTo([true]);\nassertThat(calls.length).isEqualTo(5);"
+  ],
+  [
+    "Consent before initialization and revocation before load",
+    "assertThat(consent('grant')).isEqualTo([true]);\nassertThat(loads.length).isEqualTo(0);\nconst setup = init('101','deny');\nconst pending = send('page_viewed');\nassertThat(consent('deny')).isEqualTo([true]);\nloads[0].success();\nassertThat(setup).isEqualTo([false]);\nassertThat(pending).isEqualTo([false]);\nassertThat(calls.length).isEqualTo(1);\nassertThat(calls[0][1]).isFalse();"
+  ],
+  [
+    "Existing SDK or queue is preserved and requires explicit adoption",
+    "const existing = () => {};\nglobals = existing;\nassertThat(init('101','grant')).isEqualTo([false]);\nconst adopted = execute({action:'initialize',pixelId:'101',consent:'grant',matchingDisabled:true,adoptExisting:true});\nassertThat(adopted).isEqualTo([true]);\nassertThat(send('page_viewed')).isEqualTo([true]);\nassertThat(loads.length).isEqualTo(0);\nassertThat(calls.length).isEqualTo(2);\nassertThat(globals === existing).isTrue();"
+  ],
+  [
+    "Retry a failed SDK load without replay",
+    "const first = init('101','grant');\nconst discarded = send('page_viewed');\nloads[0].failure();\nassertThat(first).isEqualTo([false]);\nassertThat(discarded).isEqualTo([false]);\nconst retry = send('contents_viewed');\nloads[1].success();\nassertThat(retry).isEqualTo([true]);\nassertThat(calls.length).isEqualTo(3);\nassertThat(calls[2][2]).isEqualTo('contents_viewed');"
+  ],
+  [
+    "Multiple Pixels and idempotent initialization",
+    "start();\nassertThat(init('101','grant')).isEqualTo([true]);\nassertThat(init('202','grant')).isEqualTo([true]);\nassertThat(send('page_viewed',{pixelId:'202'})).isEqualTo([true]);\nassertThat(loads.length).isEqualTo(1);\nassertThat(calls[2][0]).isEqualTo('init');\nassertThat(calls[2][1].pixelId).isEqualTo('202');\nassertThat(calls[3][0]).isEqualTo('measureSingle');\nassertThat(calls[3][1]).isEqualTo('202');\nassertThat(calls.length).isEqualTo(4);"
+  ]
+]
