@@ -6,7 +6,7 @@ The template offers **Initialize Pixel**, **Send event**, and **Update measureme
 
 ## Install for review
 
-1. In an unpublished GTM web workspace, open **Templates → Tag Templates → New → More actions → Import** and choose [template.tpl](template.tpl).
+1. Open [template.tpl](template.tpl) on GitHub and click **Download raw file**. In an unpublished GTM web workspace, open **Templates → Tag Templates → New → More actions → Import** and select the downloaded file.
 2. Review the four permissions, save the template, and run **Tests → Run Tests**.
 3. Configure the initialization, consent, and event tags using the [configuration guide](docs/configuration.md). Preview against a test site and use an eligible test Pixel before publishing a container.
 4. After Gallery acceptance, install from **Discover more tag types** instead of importing the export manually.
@@ -24,4 +24,4 @@ GTM success means the action was registered locally, queued by an adopted SDK, o
 - [Release checklist](docs/release-checklist.md)
 - [Primary sources](docs/sources.md)
 
-Run `python3 dev/build.py` to regenerate the single root export and `node --test dev/test.mjs` for mock tests. Report problems in the publisher repository’s Issues tab once it exists. Include the template version, steps, event type, consent state, and redacted evidence. Use Ads Manager support for account access or attribution questions. The publisher and repository URLs are pending.
+Run `python3 dev/build.py` to regenerate the single root export and `node --test dev/test.mjs` for mock tests. Report problems in this repository’s Issues tab. Include the template version, steps, event type, consent state, and redacted evidence. Use Ads Manager support for account access or attribution questions.

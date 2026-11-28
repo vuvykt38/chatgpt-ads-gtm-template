@@ -2,6 +2,7 @@ ___INFO___
 {
   "displayName": "ChatGPT Ads Pixel \u2014 Community",
   "description": "Independent community web tag for the ChatGPT Ads Measurement Pixel. Requires advanced matching to be disabled.",
+  "id": "cvt_Oaiq1",
   "type": "TAG",
   "version": 1,
   "categories": [

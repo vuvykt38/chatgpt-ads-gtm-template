@@ -18,4 +18,6 @@ The isolated browser compatibility probe is `node dev/browser-proof.mjs` with Pl
 
 If no request appears, inspect trigger matching, CMP gates, input validation, SDK script loading and CSP. If a request exists but the event is absent in Ads Manager, inspect Pixel ID, test-session scope and receipt. If receipt exists without attribution, inspect campaign setup and attribution eligibility. Check the relevant Ads Manager diagnostics before changing the tag.
 
+If **Code → Run Code** reports `Prohibited read on global variable: oaiq`, open **Permissions → Accesses global variables** in the imported template. Confirm the exact key `oaiq` has Read, Write, and Execute enabled, and `oaiq.q` has Read and Write enabled. Add or correct those rows if needed, then save. Leave **Use an existing SDK installation** unchecked unless the test page already has the Pixel initialized by its owner. Run the embedded scenarios separately from **Tests → Run All**.
+
 GTM import, editor tests, genuine consent and cookie checks in a GTM session, and Ads Manager receipt are unverified pending account access.

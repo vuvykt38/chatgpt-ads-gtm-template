@@ -75,7 +75,7 @@ permissions = [
     permission('logging',[dict(key='environments',value=value('debug'))]),
 ]
 parts = {
-    'INFO': json.dumps(dict(displayName='ChatGPT Ads Pixel — Community',description='Independent community web tag for the ChatGPT Ads Measurement Pixel. Requires advanced matching to be disabled.',type='TAG',version=1,categories=['ADVERTISING','ANALYTICS'],icon=icon()),indent=2),
+    'INFO': json.dumps(dict(displayName='ChatGPT Ads Pixel — Community',description='Independent community web tag for the ChatGPT Ads Measurement Pixel. Requires advanced matching to be disabled.',id='cvt_Oaiq1',type='TAG',version=1,categories=['ADVERTISING','ANALYTICS'],icon=icon()),indent=2),
     'TEMPLATE_PARAMETERS': json.dumps(params,indent=2),
     'SANDBOXED_JS_FOR_WEB_TEMPLATE': (dev/'tag.js').read_text().strip(),
     'WEB_PERMISSIONS': json.dumps(permissions,indent=2),
