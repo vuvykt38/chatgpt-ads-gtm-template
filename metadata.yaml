@@ -1,7 +1,7 @@
-# Release blockers: publisher identity and final public repository URL.
-# Populate homepage and documentation with the real publisher URLs before submitting.
-homepage: null
-documentation: null
+homepage: "https://github.com/vuvykt38"
+documentation: "https://github.com/vuvykt38/chatgpt-ads-gtm-template/blob/main/docs/configuration.md"
 versions:
+  - sha: 4615a8e4fbcaebc054c46f083331ed7dcfb36712
+    changeNotes: Public download with a stable template ID and event tracking presets.
   - sha: ed62df967320b55afc24bdb88f95906e8369e8dc
     changeNotes: Local review candidate with all documented website event presets.
