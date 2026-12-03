@@ -1,6 +1,15 @@
+﻿___TERMS_OF_SERVICE___
+
+By creating or modifying this file you agree to Google Tag Manager's Community
+Template Gallery Developer Terms of Service available at
+https://developers.google.com/tag-manager/gallery-tos (or such other URL as
+Google may provide), as modified from time to time.
+
+
 ___INFO___
+
 {
-  "displayName": "ChatGPT Ads Pixel \u2014 Community",
+  "displayName": "ChatGPT Ads Pixel — Community",
   "description": "Independent community web tag for the ChatGPT Ads Measurement Pixel. Requires advanced matching to be disabled.",
   "id": "cvt_Oaiq1",
   "type": "TAG",
@@ -9,10 +18,16 @@ ___INFO___
     "ADVERTISING",
     "ANALYTICS"
   ],
-  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAcUlEQVR4nO3PMQ2AQAAEwVeBBGxgD3vIwAUGKGjI8mGS7e9mLOs2dSN/AFA/AKgfANQPAOoHAPUDgHR+P4/bAAAAAAAAAH4MeH4LAAAAAAAA4DeAN24BAAAAAAAAAAAAAMwB+GYAdQB1AHUAdQB1AHUXHREwbaLhBk4AAAAASUVORK5CYII="
+  "icon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAcUlEQVR4nO3PMQ2AQAAEwVeBBGxgD3vIwAUGKGjI8mGS7e9mLOs2dSN/AFA/AKgfANQPAOoHAPUDgHR+P4/bAAAAAAAAAH4MeH4LAAAAAAAA4DeAN24BAAAAAAAAAAAAAMwB+GYAdQB1AHUAdQB1AHUXHREwbaLhBk4AAAAASUVORK5CYII\u003d",
+  "containerContexts": [
+    "WEB"
+  ],
+  "securityGroups": []
 }
 
+
 ___TEMPLATE_PARAMETERS___
+
 [
   {
     "type": "SELECT",
@@ -196,7 +211,7 @@ ___TEMPLATE_PARAMETERS___
     "name": "customName",
     "displayName": "Custom event name",
     "simpleValueType": true,
-    "help": "Use 1\u201364 letters, digits, underscores or hyphens, starting and ending with a letter or digit.",
+    "help": "Use 1–64 letters, digits, underscores or hyphens, starting and ending with a letter or digit.",
     "enablingConditions": [
       {
         "paramName": "action",
@@ -342,7 +357,9 @@ ___TEMPLATE_PARAMETERS___
   }
 ]
 
+
 ___SANDBOXED_JS_FOR_WEB_TEMPLATE___
+
 const storage = require('templateStorage');
 const copy = require('copyFromWindow');
 const createQueue = require('createArgumentsQueue');
@@ -548,7 +565,9 @@ function run() {
 }
 run();
 
+
 ___WEB_PERMISSIONS___
+
 [
   {
     "instance": {
@@ -653,6 +672,24 @@ ___WEB_PERMISSIONS___
   {
     "instance": {
       "key": {
+        "publicId": "logging",
+        "versionId": "1"
+      },
+      "param": [
+        {
+          "key": "environments",
+          "value": {
+            "type": 1,
+            "string": "debug"
+          }
+        }
+      ]
+    },
+    "isRequired": true
+  },
+  {
+    "instance": {
+      "key": {
         "publicId": "inject_script",
         "versionId": "1"
       },
@@ -671,10 +708,10 @@ ___WEB_PERMISSIONS___
         }
       ]
     },
+    "isRequired": true,
     "clientAnnotations": {
       "isEditedByUser": true
-    },
-    "isRequired": true
+    }
   },
   {
     "instance": {
@@ -684,35 +721,13 @@ ___WEB_PERMISSIONS___
       },
       "param": []
     },
-    "clientAnnotations": {
-      "isEditedByUser": true
-    },
-    "isRequired": true
-  },
-  {
-    "instance": {
-      "key": {
-        "publicId": "logging",
-        "versionId": "1"
-      },
-      "param": [
-        {
-          "key": "environments",
-          "value": {
-            "type": 1,
-            "string": "debug"
-          }
-        }
-      ]
-    },
-    "clientAnnotations": {
-      "isEditedByUser": true
-    },
     "isRequired": true
   }
 ]
 
+
 ___TESTS___
+
 scenarios:
 - name: Bootstrap and ordered concurrent events
   code: |-
@@ -878,3 +893,8 @@ setup: |-
     init('101', 'grant');
     loads[0].success();
   }
+
+
+___NOTES___
+
+Created on 12/3/2026, 8:57:27 PM
